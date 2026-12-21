@@ -292,12 +292,15 @@
     th { color: var(--muted); font-weight: 700; }
     .table-wrap { overflow-x: auto; }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span>🚗 مشوارك — الراكب</span>
       <span class="brand-badge" id="appVersionBadge">v2.1.0</span>
+      <span class="brand-badge" id="syncBadge" style="background:rgba(217,119,6,0.85);">جارٍ الاتصال...</span>
     </div>
     <div class="topbar-actions">
       <a class="btn-top" style="text-decoration:none;" href="../index.html">التطبيقات</a>
@@ -1129,6 +1132,87 @@
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+
+    // ---- Real-Time Firebase Firestore Sync (meshwarak-jo) ----
+    const firebaseConfig = {
+      apiKey: "AIzaSyAl4CuEb2YUSU4WOA9MG5JUoj3o49abJaQ",
+      authDomain: "meshwarak-jo.firebaseapp.com",
+      projectId: "meshwarak-jo",
+      storageBucket: "meshwarak-jo.firebasestorage.app",
+      messagingSenderId: "684853630687",
+      appId: "1:684853630687:web:3681854937e143f60c3b6a",
+      measurementId: "G-58G08TGE97"
+    };
+
+    let cloudDb = null;
+    let cloudDocRef = null;
+    let isRemoteUpdate = false;
+
+    function setSyncBadge(online, text) {
+      const b = document.getElementById('syncBadge');
+      if (!b) return;
+      b.textContent = text;
+      b.style.background = online ? 'rgba(22,163,74,0.85)' : 'rgba(217,119,6,0.85)';
+      b.style.color = '#fff';
+    }
+
+    function initCloudSync() {
+      try {
+        if (typeof firebase === 'undefined') {
+          setSyncBadge(false, 'محلي');
+          return;
+        }
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        cloudDb = firebase.firestore();
+        cloudDocRef = cloudDb.collection('meshwarak').doc('shared_state');
+
+        cloudDocRef.onSnapshot((doc) => {
+          if (doc.exists && doc.data()) {
+            const remote = doc.data();
+            if (remote && Array.isArray(remote.captains) && Array.isArray(remote.trips)) {
+              isRemoteUpdate = true;
+              state = {
+                version: remote.version || state.version,
+                passenger: remote.passenger || state.passenger,
+                activeCaptainId: remote.activeCaptainId || state.activeCaptainId,
+                captains: remote.captains,
+                trips: remote.trips,
+                topups: remote.topups || [],
+                supports: remote.supports || [],
+                ratings: remote.ratings || []
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderAll();
+              isRemoteUpdate = false;
+            }
+            setSyncBadge(true, 'متصل سحابياً');
+          } else {
+            // Seed initial state in Firestore
+            cloudDocRef.set({ ...state, updatedAt: Date.now() })
+              .then(() => setSyncBadge(true, 'متصل سحابياً'))
+              .catch(() => setSyncBadge(false, 'تحقق من Firestore'));
+          }
+        }, () => {
+          setSyncBadge(false, 'محلي');
+        });
+      } catch (e) {
+        setSyncBadge(false, 'محلي');
+      }
+    }
+
+    const _origSaveState = saveState;
+    saveState = function() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (cloudDocRef && !isRemoteUpdate) {
+        cloudDocRef.set({ ...state, updatedAt: Date.now() }).catch(() => {
+          setSyncBadge(false, 'خطأ مزامنة');
+        });
+      }
+    };
+
+    initCloudSync();
+
   </script>
 </body>
 </html>
