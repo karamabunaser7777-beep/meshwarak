@@ -1,0 +1,12 @@
+{
+  "name": "مشوارك (Meshwarak)",
+  "short_name": "مشوارك",
+  "description": "تطبيق حجز المركبات والتنقل في الأردن (الراكب، الكبتن، الإدارة)",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./meshwarak_app.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "orientation": "portrait"
+}
