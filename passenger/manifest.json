@@ -1,0 +1,13 @@
+{
+  "name": "مشوارك - الراكب",
+  "short_name": "مشوارك راكب",
+  "description": "تطبيق الراكب لحجز المشاوير وتتبع الكبتن والتواصل معه.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "orientation": "portrait"
+}

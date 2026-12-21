@@ -1,0 +1,13 @@
+{
+  "name": "مشوارك - الكبتن",
+  "short_name": "مشوارك كبتن",
+  "description": "تطبيق الكبتن لاستقبال الطلبات والملاحة وإدارة المحفظة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait"
+}

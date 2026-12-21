@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مشوارك راكب" />
+  <title>مشوارك - الراكب</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --wa: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-top {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-top:hover { background: rgba(255,255,255,0.26); }
+    .role-tabs {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .role-tab {
+      background: #fff;
+      border: 2px solid var(--border);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.15s;
+      font-size: 0.92rem;
+    }
+    .role-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .container {
+      max-width: 960px;
+      margin: 14px auto 40px;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 0.96rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+    .btn-muted { background: #e2e8f0; color: #334155; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: var(--success-soft); color: #166534; }
+    .pill-warn { background: var(--warn-soft); color: #92400e; }
+    .pill-bad { background: var(--danger-soft); color: #991b1b; }
+    .pill-info { background: #dbeafe; color: #1e40af; }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+    .chat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+    .msg-passenger { align-self: flex-start; background: #e2e8f0; color: #0f172a; }
+    .msg-captain { align-self: flex-end; background: var(--primary); color: #fff; }
+    .msg small { display: block; opacity: 0.75; font-size: 0.7rem; margin-top: 2px; }
+    .stars { display: flex; gap: 4px; font-size: 1.5rem; cursor: pointer; }
+    .stars span { color: #cbd5e1; }
+    .stars span.on { color: #f59e0b; }
+    .item-row {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 8px;
+      background: #fcfdff;
+    }
+    .hidden { display: none !important; }
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sub-tab {
+      background: #e2e8f0;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .sub-tab.active { background: var(--primary); color: #fff; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      text-align: right;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>🚗 مشوارك — الراكب</span>
+      <span class="brand-badge" id="appVersionBadge">v2.1.0</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-top" style="text-decoration:none;" href="../index.html">التطبيقات</a>
+      <button class="btn-top" onclick="openModal('updateModal')">تحديث التطبيق</button>
+      <button class="btn-top" onclick="openModal('accountModal')">حسابي والخصوصية</button>
+    </div>
+  </header>
+
+  <nav class="role-tabs hidden">
+    <button class="role-tab active" data-role="passenger" onclick="switchRole('passenger')">الراكب</button>
+    <button class="role-tab" data-role="captain" onclick="switchRole('captain')">الكبتن</button>
+    <button class="role-tab" data-role="admin" onclick="switchRole('admin')">الإدارة</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== PASSENGER ==================== -->
+    <section id="view-passenger">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchSub('p', 'ride', this)">حجز مشوار</button>
+        <button class="sub-tab" onclick="switchSub('p', 'support', this)">الدعم والمفقودات</button>
+      </div>
+
+      <div id="p-ride">
+        <div class="card" id="p-request-card">
+          <h2>طلب مشوار جديد <span class="pill pill-info">عمّان - الأردن</span></h2>
+          <div class="grid-2">
+            <div>
+              <label>موقع الانطلاق</label>
+              <input id="p-pickup" value="الدوار السابع، عمّان" />
+            </div>
+            <div>
+              <label>الوجهة المطلوبة</label>
+              <input id="p-dropoff" value="العبدلي بوليفارد، عمّان" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label>طريقة الدفع</label>
+              <select id="p-payment">
+                <option value="cash">نقداً (كاش)</option>
+                <option value="wallet">المحفظة</option>
+              </select>
+            </div>
+            <div>
+              <label>الأجرة التقديرية (د.أ)</label>
+              <input id="p-fare" type="number" step="0.25" value="3.50" />
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-primary btn-block" onclick="requestRide()">اطلب كبتن الآن</button>
+          </div>
+          <p class="muted" style="margin:8px 0 0;">* في حال إلغاء الرحلة بعد قبول الكبتن تُطبّق رسوم إلغاء 0.50 د.أ.</p>
+        </div>
+
+        <div class="card hidden" id="p-active-card"></div>
+
+        <div class="card hidden" id="p-rating-card">
+          <h2>تقييم المشوار</h2>
+          <div style="margin-bottom:10px;">
+            <label>تقييم الرحلة (السيارة والمسار)</label>
+            <div class="stars" id="rate-trip"></div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label>تقييم الكبتن (التعامل والوقت)</label>
+            <div class="stars" id="rate-captain"></div>
+          </div>
+          <div>
+            <label>ملاحظات إضافية (اختياري)</label>
+            <textarea id="rate-note" rows="2" placeholder="اكتب رأيك بالرحلة..."></textarea>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-primary" onclick="submitRating()">إرسال التقييم</button>
+            <button class="btn btn-muted" onclick="skipRating()">تخطي</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-support" class="hidden">
+        <div class="card">
+          <h2>الدعم والمفقودات</h2>
+          <div class="grid-2">
+            <div>
+              <label>نوع البلاغ</label>
+              <select id="sup-type">
+                <option value="غرض مفقود في السيارة">غرض مفقود في السيارة</option>
+                <option value="استفسار عن رحلة أو أجرة">استفسار عن رحلة أو أجرة</option>
+                <option value="شكوى أو ملاحظة">شكوى أو ملاحظة</option>
+              </select>
+            </div>
+            <div>
+              <label>رقم الرحلة (اختياري)</label>
+              <input id="sup-trip" placeholder="مثال: MSH-2042" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label>التفاصيل</label>
+            <textarea id="sup-msg" rows="3" placeholder="صف الغرض المفقود أو المشكلة..."></textarea>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-primary" onclick="submitSupport()">إرسال البلاغ للإدارة</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>بلاغاتي السابقة</h3>
+          <div id="p-support-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAPTAIN ==================== -->
+    <section id="view-captain" class="hidden">
+      <div class="card">
+        <h2>
+          محفظة الكبتن: <span id="cap-name-display"></span>
+          <button class="btn btn-outline btn-sm" onclick="openModal('registerCaptainModal')">+ تسجيل كبتن جديد</button>
+        </h2>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="num" id="cap-balance">0.00 د.أ</div>
+            <div class="lbl">الرصيد المتاح</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="cap-earnings">0.00 د.أ</div>
+            <div class="lbl">أرباح الرحلات</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="cap-trips-count">0</div>
+            <div class="lbl">رحلات مكتملة</div>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-wa" onclick="openModal('topupModal')">شحن الرصيد / واتساب الإدارة</button>
+          <button class="btn btn-outline" onclick="withdrawCliQ()">سحب الأرباح عبر CliQ</button>
+        </div>
+        <p class="muted" id="cap-min-warning" style="color:var(--danger);font-weight:700;margin:8px 0 0;"></p>
+      </div>
+
+      <div class="card hidden" id="cap-active-card"></div>
+
+      <div class="card">
+        <h2>الطلبات الواردة</h2>
+        <div id="cap-requests-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN ==================== -->
+    <section id="view-admin" class="hidden">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="stat-box card" style="margin:0;">
+          <div class="num" id="adm-captains-count">0</div>
+          <div class="lbl">إجمالي الكباتن</div>
+        </div>
+        <div class="stat-box card" style="margin:0;">
+          <div class="num" id="adm-pending-topups">0</div>
+          <div class="lbl">طلبات شحن معلقة</div>
+        </div>
+        <div class="stat-box card" style="margin:0;">
+          <div class="num" id="adm-support-count">0</div>
+          <div class="lbl">بلاغات الدعم</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>شحن رصيد كبتن مباشرة برقم الهاتف</h2>
+        <div class="grid-2">
+          <div>
+            <label>رقم هاتف الكبتن</label>
+            <input id="adm-phone" placeholder="0795551234" oninput="previewCaptainByPhone()" />
+            <small class="muted" id="adm-phone-match"></small>
+          </div>
+          <div>
+            <label>قيمة الشحن (د.أ)</label>
+            <input id="adm-amount" type="number" step="0.5" value="10" />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-muted btn-sm" onclick="setAdmAmount(5)">5 د.أ</button>
+          <button class="btn btn-muted btn-sm" onclick="setAdmAmount(10)">10 د.أ</button>
+          <button class="btn btn-muted btn-sm" onclick="setAdmAmount(20)">20 د.أ</button>
+          <button class="btn btn-muted btn-sm" onclick="setAdmAmount(50)">50 د.أ</button>
+          <button class="btn btn-primary" onclick="directTopup()">شحن الرصيد الآن</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>طلبات شحن الرصيد</h2>
+        <div id="adm-topups-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>إدارة الكباتن</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>المركبة واللوحة</th>
+                <th>الرصيد</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adm-captains-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>بلاغات الدعم والمفقودات</h2>
+        <div id="adm-support-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="modal-backdrop hidden" id="topupModal">
+    <div class="modal">
+      <h2 style="margin-top:0;">طلب شحن رصيد الكبتن</h2>
+      <div class="grid-2">
+        <div>
+          <label>المبلغ المطلوب (د.أ)</label>
+          <input id="tu-amount" type="number" step="1" value="10" />
+        </div>
+        <div>
+          <label>طريقة التحويل</label>
+          <select id="tu-method">
+            <option value="CliQ">CliQ</option>
+            <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+            <option value="مكتب الشركة">مكتب الشركة</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>رقم المرجع (اختياري)</label>
+        <input id="tu-ref" placeholder="مثال: CLQ-99881" />
+      </div>
+      <div class="row-actions" style="margin-top:14px;">
+        <button class="btn btn-primary btn-block" onclick="submitTopupRequest()">إرسال طلب الشحن للإدارة</button>
+        <button class="btn btn-wa btn-block" onclick="openAdminWhatsApp()">التواصل عبر واتساب الإدارة (0796324252)</button>
+        <a class="btn btn-outline btn-block" href="tel:0796324252">اتصال مباشر بالإدارة (0796324252)</a>
+        <button class="btn btn-muted btn-block" onclick="closeModal('topupModal')">إغلاق</button>
+      </div>
+      <p class="muted" style="margin:8px 0 0;">رقم الإدارة المعتمد للشحن والدعم: <strong>0796324252</strong></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="registerCaptainModal">
+    <div class="modal">
+      <h2 style="margin-top:0;">تسجيل كبتن جديد ورفع الوثائق</h2>
+      <div class="grid-2">
+        <div><label>الاسم الكامل</label><input id="rc-name" placeholder="مثال: خالد العلي" /></div>
+        <div><label>رقم الهاتف</label><input id="rc-phone" placeholder="0791234567" /></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>نوع ولون السيارة</label><input id="rc-car" placeholder="هيونداي أيونك - أبيض" /></div>
+        <div><label>رقم اللوحة</label><input id="rc-plate" placeholder="60-12345" /></div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>أرفق أسماء/ملفات الوثائق (رخصة القيادة، رخصة المركبة، عدم محكومية)</label>
+        <input id="rc-docs" type="file" multiple />
+      </div>
+      <div class="row-actions" style="margin-top:14px;">
+        <button class="btn btn-primary btn-block" onclick="registerCaptain()">إرسال طلب التسجيل للإدارة</button>
+        <button class="btn btn-muted btn-block" onclick="closeModal('registerCaptainModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="updateModal">
+    <div class="modal">
+      <h2 style="margin-top:0;">تحديث تطبيق مشوارك</h2>
+      <p class="muted">الإصدار الحالي: <strong id="curVerTxt">v2.1.0</strong> — يتوفر تحديث تجريبي لتحسين السرعة والخرائط.</p>
+      <div style="background:#e2e8f0;border-radius:999px;height:10px;overflow:hidden;margin:12px 0;">
+        <div id="updBar" style="background:var(--primary);height:100%;width:0%;transition:width 0.25s;"></div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary btn-block" onclick="runFakeUpdate()">تحديث الآن إلى v2.2.0</button>
+        <button class="btn btn-muted btn-block" onclick="closeModal('updateModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="accountModal">
+    <div class="modal">
+      <h2 style="margin-top:0;">حسابي والخصوصية (OTP +962)</h2>
+      <div class="grid-2">
+        <div>
+          <label>رقم الهاتف الأردني</label>
+          <input id="otp-phone" value="+962791112233" />
+        </div>
+        <div>
+          <label>رمز التحقق (تجريبي: 1234)</label>
+          <input id="otp-code" placeholder="1234" />
+        </div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary btn-sm" onclick="verifyOtp()">تحقق وتسجيل الدخول</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <p class="muted">
+        <strong>سياسة الخصوصية:</strong> تُستخدم بيانات الموقع والهاتف فقط لتشغيل الرحلات والتواصل أثناء المشوار ولا تُباع لأي طرف ثالث.
+      </p>
+      <div class="row-actions">
+        <button class="btn btn-danger btn-sm" onclick="deleteAccount()">طلب حذف الحساب والبيانات</button>
+        <button class="btn btn-muted btn-sm" onclick="closeModal('accountModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'meshwarak_app_state_v1';
+    const ADMIN_WA_NUMBER = '962796324252';
+    const ADMIN_PHONE_LOCAL = '0796324252';
+    const MIN_BALANCE = 1.0;
+    const COMMISSION_RATE = 0.15;
+    const CANCEL_FEE = 0.5;
+
+    const defaultState = {
+      version: 'v2.1.0',
+      passenger: { name: 'سارة الحديد', phone: '0798884411' },
+      activeCaptainId: 'cap1',
+      captains: [
+        {
+          id: 'cap1',
+          name: 'أحمد الزعبي',
+          phone: '0795551234',
+          car: 'تويوتا بريوس - أبيض',
+          plate: '60-48210',
+          rating: 4.9,
+          balance: 4.5,
+          earnings: 28.0,
+          trips: 8,
+          status: 'active',
+          docs: 'معتمدة'
+        }
+      ],
+      trips: [
+        {
+          id: 'MSH-2042',
+          passengerName: 'سارة الحديد',
+          passengerPhone: '0798884411',
+          pickup: 'الدوار السابع، عمّان',
+          dropoff: 'العبدلي بوليفارد، عمّان',
+          payment: 'cash',
+          fare: 3.5,
+          status: 'pending', // pending | accepted | started | completed | cancelled
+          captainId: null,
+          messages: []
+        }
+      ],
+      topups: [],
+      supports: [],
+      ratings: []
+    };
+
+    let state = loadState();
+    let tripRate = 5;
+    let capRate = 5;
+    let ratingTripId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    }
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function switchRole(role) {
+      document.querySelectorAll('.role-tab').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      ['passenger', 'captain', 'admin'].forEach(r => {
+        document.getElementById('view-' + r).classList.toggle('hidden', r !== role);
+      });
+      renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    }
+    function switchSub(prefix, tab, btn) {
+      btn.parentElement.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(prefix + '-ride').classList.toggle('hidden', tab !== 'ride');
+      document.getElementById(prefix + '-support').classList.toggle('hidden', tab !== 'support');
+    }
+
+    function getActiveCaptain() {
+      return state.captains.find(c => c.id === state.activeCaptainId) || state.captains[0];
+    }
+    function getCurrentTrip() {
+      return state.trips.find(t => ['pending', 'accepted', 'started'].includes(t.status)) || null;
+    }
+    function mapsDirectionsUrl(dest) {
+      return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest);
+    }
+
+    // ---- Passenger ----
+    function requestRide() {
+      const pickup = document.getElementById('p-pickup').value.trim();
+      const dropoff = document.getElementById('p-dropoff').value.trim();
+      const payment = document.getElementById('p-payment').value;
+      const fare = parseFloat(document.getElementById('p-fare').value) || 3.0;
+      if (!pickup || !dropoff) return showToast('يرجى إدخال موقع الانطلاق والوجهة');
+      const id = 'MSH-' + Math.floor(2050 + Math.random() * 7900);
+      state.trips.unshift({
+        id,
+        passengerName: state.passenger.name,
+        passengerPhone: state.passenger.phone,
+        pickup,
+        dropoff,
+        payment,
+        fare,
+        status: 'pending',
+        captainId: null,
+        messages: []
+      });
+      saveState();
+      showToast('تم إرسال طلب المشوار ' + id + ' للكباتن');
+    }
+
+    function cancelTrip(id) {
+      const t = state.trips.find(x => x.id === id);
+      if (!t) return;
+      const hadCaptain = t.status !== 'pending';
+      t.status = 'cancelled';
+      saveState();
+      showToast(hadCaptain ? `تم إلغاء الرحلة وتطبيق رسوم إلغاء ${CANCEL_FEE.toFixed(2)} د.أ` : 'تم إلغاء الطلب مجاناً');
+    }
+
+    function sendChat(tripId, sender, inputId, quickText) {
+      const t = state.trips.find(x => x.id === tripId);
+      if (!t) return;
+      const input = inputId ? document.getElementById(inputId) : null;
+      const text = (quickText || (input ? input.value : '')).trim();
+      if (!text) return;
+      t.messages.push({ sender, text, time: new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }) });
+      if (input) input.value = '';
+      saveState();
+    }
+
+    function renderChatHtml(t, sender) {
+      const inputId = sender === 'passenger' ? 'chat-p-inp' : 'chat-c-inp';
+      const msgs = t.messages.length
+        ? t.messages.map(m => `<div class="msg ${m.sender === 'passenger' ? 'msg-passenger' : 'msg-captain'}">${m.text}<small>${m.sender === 'passenger' ? 'الراكب' : 'الكبتن'} • ${m.time}</small></div>`).join('')
+        : '<div class="muted" style="text-align:center;">لا توجد رسائل بعد</div>';
+      const quick = sender === 'captain'
+        ? `<div class="row-actions" style="margin:6px 0;">
+             <button class="btn btn-muted btn-sm" onclick="sendChat('${t.id}','captain',null,'أنا عند المدخل')">أنا عند المدخل</button>
+             <button class="btn btn-muted btn-sm" onclick="sendChat('${t.id}','captain',null,'دقيقة وبكون عندك')">دقيقة وبكون عندك</button>
+           </div>`
+        : '';
+      return `
+        <div style="margin-top:12px;">
+          <h3>المراسلة داخل التطبيق (${t.messages.length})</h3>
+          <div class="chat-box">${msgs}</div>
+          ${quick}
+          <div style="display:flex;gap:8px;">
+            <input id="${inputId}" placeholder="اكتب رسالة..." />
+            <button class="btn btn-primary btn-sm" onclick="sendChat('${t.id}','${sender}','${inputId}')">إرسال</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStars(containerId, value, setter) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = [1,2,3,4,5].map(n => `<span class="${n <= value ? 'on' : ''}" onclick="${setter}(${n})">★</span>`).join('');
+    }
+    function setTripRate(n) { tripRate = n; renderStars('rate-trip', tripRate, 'setTripRate'); }
+    function setCapRate(n) { capRate = n; renderStars('rate-captain', capRate, 'setCapRate'); }
+
+    function submitRating() {
+      const note = document.getElementById('rate-note').value.trim();
+      state.ratings.unshift({ tripId: ratingTripId, tripRate, capRate, note, date: new Date().toLocaleDateString('ar-JO') });
+      ratingTripId = null;
+      document.getElementById('rate-note').value = '';
+      document.getElementById('p-rating-card').classList.add('hidden');
+      saveState();
+      showToast('شكراً لتقييمك!');
+    }
+    function skipRating() {
+      ratingTripId = null;
+      document.getElementById('p-rating-card').classList.add('hidden');
+    }
+
+    function submitSupport() {
+      const type = document.getElementById('sup-type').value;
+      const tripId = document.getElementById('sup-trip').value.trim() || 'عام';
+      const msg = document.getElementById('sup-msg').value.trim();
+      if (!msg) return showToast('يرجى كتابة تفاصيل البلاغ');
+      state.supports.unshift({ id: 'SUP-' + Date.now().toString().slice(-4), type, tripId, msg, status: 'قيد المراجعة' });
+      document.getElementById('sup-msg').value = '';
+      saveState();
+      showToast('تم إرسال البلاغ للإدارة');
+    }
+
+    // ---- Captain ----
+    function acceptTrip(id) {
+      const cap = getActiveCaptain();
+      if (cap.balance < MIN_BALANCE) {
+        openModal('topupModal');
+        return showToast(`رصيدك أقل من ${MIN_BALANCE.toFixed(2)} د.أ — اشحن رصيدك لقبول الطلبات`);
+      }
+      const t = state.trips.find(x => x.id === id);
+      if (!t || t.status !== 'pending') return;
+      t.status = 'accepted';
+      t.captainId = cap.id;
+      saveState();
+      showToast('تم قبول الطلب ' + id);
+    }
+
+    function startTrip(id) {
+      const t = state.trips.find(x => x.id === id);
+      if (!t) return;
+      t.status = 'started';
+      saveState();
+      showToast('بدأت الرحلة بنجاح');
+    }
+
+    function completeTrip(id) {
+      const t = state.trips.find(x => x.id === id);
+      const cap = getActiveCaptain();
+      if (!t) return;
+      t.status = 'completed';
+      const comm = +(t.fare * COMMISSION_RATE).toFixed(2);
+      cap.balance = +(cap.balance - comm).toFixed(2);
+      cap.earnings = +(cap.earnings + (t.fare - comm)).toFixed(2);
+      cap.trips += 1;
+      ratingTripId = t.id;
+      saveState();
+      showToast(`تم إنهاء الرحلة • خصم عمولة ${comm.toFixed(2)} د.أ`);
+    }
+
+    function withdrawCliQ() {
+      const cap = getActiveCaptain();
+      showToast(`تم تسجيل طلب سحب الأرباح (${cap.earnings.toFixed(2)} د.أ) عبر CliQ`);
+    }
+
+    function submitTopupRequest() {
+      const cap = getActiveCaptain();
+      const amount = parseFloat(document.getElementById('tu-amount').value) || 0;
+      const method = document.getElementById('tu-method').value;
+      const ref = document.getElementById('tu-ref').value.trim() || 'بدون مرجع';
+      if (amount <= 0) return showToast('أدخل مبلغاً صحيحاً');
+      state.topups.unshift({
+        id: 'TOP-' + Date.now().toString().slice(-4),
+        captainId: cap.id,
+        captainName: cap.name,
+        captainPhone: cap.phone,
+        amount,
+        method,
+        ref,
+        status: 'pending'
+      });
+      closeModal('topupModal');
+      saveState();
+      showToast('وصل طلب الشحن إلى لوحة الإدارة');
+    }
+
+    function openAdminWhatsApp() {
+      const cap = getActiveCaptain();
+      const amount = document.getElementById('tu-amount').value || '10';
+      const method = document.getElementById('tu-method').value;
+      const ref = document.getElementById('tu-ref').value.trim();
+      const text = `مرحباً إدارة مشوارك، أرغب بشحن رصيد الكبتن:\nالاسم: ${cap.name}\nالهاتف: ${cap.phone}\nاللوحة: ${cap.plate}\nالمبلغ: ${amount} د.أ\nالطريقة: ${method}${ref ? '\nالمرجع: ' + ref : ''}`;
+      window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function registerCaptain() {
+      const name = document.getElementById('rc-name').value.trim();
+      const phone = document.getElementById('rc-phone').value.trim();
+      const car = document.getElementById('rc-car').value.trim();
+      const plate = document.getElementById('rc-plate').value.trim();
+      const files = Array.from(document.getElementById('rc-docs').files || []).map(f => f.name).join('، ') || 'وثائق مرفقة';
+      if (!name || !phone || !car || !plate) return showToast('يرجى تعبئة جميع الحقول');
+      state.captains.push({
+        id: 'cap-' + Date.now().toString().slice(-4),
+        name, phone, car, plate,
+        rating: 5.0,
+        balance: 0,
+        earnings: 0,
+        trips: 0,
+        status: 'pending',
+        docs: files
+      });
+      closeModal('registerCaptainModal');
+      saveState();
+      showToast('أُرسل طلب تسجيل الكبتن للإدارة بانتظار الاعتماد');
+    }
+
+    // ---- Admin ----
+    function previewCaptainByPhone() {
+      const phone = document.getElementById('adm-phone').value.trim();
+      const cap = state.captains.find(c => c.phone === phone);
+      document.getElementById('adm-phone-match').textContent = cap
+        ? `تم التعرف: ${cap.name} (الرصيد الحالي: ${cap.balance.toFixed(2)} د.أ)`
+        : (phone ? 'لم يتم العثور على كبتن بهذا الرقم' : '');
+    }
+    function setAdmAmount(v) { document.getElementById('adm-amount').value = v; }
+    function directTopup() {
+      const phone = document.getElementById('adm-phone').value.trim();
+      const amount = parseFloat(document.getElementById('adm-amount').value) || 0;
+      const cap = state.captains.find(c => c.phone === phone);
+      if (!cap) return showToast('أدخل رقم كبتن مسجل (مثال: 0795551234)');
+      if (amount <= 0) return showToast('أدخل قيمة شحن صحيحة');
+      cap.balance = +(cap.balance + amount).toFixed(2);
+      state.topups.unshift({
+        id: 'DIR-' + Date.now().toString().slice(-4),
+        captainId: cap.id,
+        captainName: cap.name,
+        captainPhone: cap.phone,
+        amount,
+        method: 'شحن مباشر من الإدارة',
+        ref: '-',
+        status: 'approved'
+      });
+      previewCaptainByPhone();
+      saveState();
+      showToast(`تم شحن ${amount.toFixed(2)} د.أ للكبتن ${cap.name}`);
+    }
+    function approveTopup(id) {
+      const req = state.topups.find(x => x.id === id);
+      if (!req || req.status !== 'pending') return;
+      const inp = document.getElementById('edit-topup-' + id);
+      const finalAmount = inp ? (parseFloat(inp.value) || req.amount) : req.amount;
+      const cap = state.captains.find(c => c.id === req.captainId);
+      if (cap) cap.balance = +(cap.balance + finalAmount).toFixed(2);
+      req.amount = finalAmount;
+      req.status = 'approved';
+      saveState();
+      showToast(`تم اعتماد وشحن ${finalAmount.toFixed(2)} د.أ`);
+    }
+    function toggleCaptainStatus(id) {
+      const cap = state.captains.find(c => c.id === id);
+      if (!cap) return;
+      cap.status = cap.status === 'active' ? 'suspended' : 'active';
+      saveState();
+      showToast(`تم تحديث حالة ${cap.name}`);
+    }
+
+    // ---- Modals ----
+    function runFakeUpdate() {
+      let w = 0;
+      const bar = document.getElementById('updBar');
+      const iv = setInterval(() => {
+        w += 20;
+        bar.style.width = w + '%';
+        if (w >= 100) {
+          clearInterval(iv);
+          state.version = 'v2.2.0';
+          saveState();
+          setTimeout(() => { closeModal('updateModal'); bar.style.width = '0%'; showToast('تم التحديث إلى v2.2.0'); }, 300);
+        }
+      }, 180);
+    }
+    function verifyOtp() {
+      const code = document.getElementById('otp-code').value.trim();
+      if (code === '1234') {
+        state.passenger.phone = document.getElementById('otp-phone').value.trim();
+        saveState();
+        showToast('تم التحقق وتسجيل الدخول بنجاح');
+      } else {
+        showToast('رمز التحقق التجريبي هو 1234');
+      }
+    }
+    function deleteAccount() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(defaultState);
+      closeModal('accountModal');
+      renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+      showToast('تم تنفيذ طلب حذف الحساب وإعادة التعيين');
+    }
+
+    // ---- Render ----
+    function renderAll() {
+      document.getElementById('appVersionBadge').textContent = state.version;
+      document.getElementById('curVerTxt').textContent = state.version;
+
+      const trip = getCurrentTrip();
+      const reqCard = document.getElementById('p-request-card');
+      const actCard = document.getElementById('p-active-card');
+      if (trip) {
+        reqCard.classList.add('hidden');
+        actCard.classList.remove('hidden');
+        const cap = trip.captainId ? state.captains.find(c => c.id === trip.captainId) : null;
+        const statusLabel = { pending: 'بانتظار قبول كبتن...', accepted: 'تم قبول الطلب — الكبتن في الطريق إليك', started: 'الرحلة جارية الآن' }[trip.status];
+        actCard.innerHTML = `
+          <h2>رحلتك الحالية #${trip.id} <span class="pill pill-info">${statusLabel}</span></h2>
+          <p style="margin:4px 0;"><strong>من:</strong> ${trip.pickup} ← <strong>إلى:</strong> ${trip.dropoff}</p>
+          <p class="muted" style="margin:4px 0;">الأجرة: ${trip.fare.toFixed(2)} د.أ • الدفع: ${trip.payment === 'cash' ? 'نقداً' : 'المحفظة'}</p>
+          ${cap ? `
+            <div class="item-row" style="margin-top:10px;background:#f0fdfa;border-color:#99f6e4;">
+              <strong>الكبتن:</strong> ${cap.name} (★ ${cap.rating})<br/>
+              <strong>السيارة:</strong> ${cap.car} • <strong>رقم اللوحة:</strong> ${cap.plate}<br/>
+              <strong>الهاتف:</strong> ${cap.phone}
+              <div class="row-actions">
+                <a class="btn btn-primary btn-sm" href="tel:${cap.phone}">اتصال بالكبتن</a>
+                <a class="btn btn-outline btn-sm" target="_blank" href="${mapsDirectionsUrl(trip.dropoff)}">عرض المسار (خرائط قوقل)</a>
+              </div>
+            </div>
+            ${renderChatHtml(trip, 'passenger')}
+          ` : ''}
+          ${trip.status !== 'started' ? `<div class="row-actions"><button class="btn btn-danger btn-sm" onclick="cancelTrip('${trip.id}')">إلغاء الرحلة</button></div>` : ''}
+        `;
+      } else {
+        reqCard.classList.remove('hidden');
+        actCard.classList.add('hidden');
+      }
+
+      const rateCard = document.getElementById('p-rating-card');
+      if (ratingTripId) {
+        rateCard.classList.remove('hidden');
+        renderStars('rate-trip', tripRate, 'setTripRate');
+        renderStars('rate-captain', capRate, 'setCapRate');
+      } else {
+        rateCard.classList.add('hidden');
+      }
+
+      document.getElementById('p-support-list').innerHTML = state.supports.length
+        ? state.supports.map(s => `<div class="item-row"><strong>${s.type}</strong> (${s.tripId}) <span class="pill pill-warn">${s.status}</span><p class="muted" style="margin:4px 0 0;">${s.msg}</p></div>`).join('')
+        : '<p class="muted">لا توجد بلاغات بعد.</p>';
+
+      // Captain view
+      const cap = getActiveCaptain();
+      document.getElementById('cap-name-display').textContent = cap.name;
+      document.getElementById('cap-balance').textContent = cap.balance.toFixed(2) + ' د.أ';
+      document.getElementById('cap-earnings').textContent = cap.earnings.toFixed(2) + ' د.أ';
+      document.getElementById('cap-trips-count').textContent = cap.trips;
+      document.getElementById('cap-min-warning').textContent = cap.balance < MIN_BALANCE
+        ? `تنبيه: رصيدك أقل من الحد الأدنى (${MIN_BALANCE.toFixed(2)} د.أ). يرجى الشحن لقبول طلبات جديدة.`
+        : '';
+
+      const capActive = document.getElementById('cap-active-card');
+      const activeForCap = state.trips.find(t => t.captainId === cap.id && ['accepted', 'started'].includes(t.status));
+      if (activeForCap) {
+        capActive.classList.remove('hidden');
+        const mapDest = activeForCap.status === 'accepted' ? activeForCap.pickup : activeForCap.dropoff;
+        const mapLabel = activeForCap.status === 'accepted' ? 'فتح موقع الراكب على خرائط قوقل' : 'الملاحة إلى الوجهة (خرائط قوقل)';
+        capActive.innerHTML = `
+          <h2>رحلة نشطة #${activeForCap.id} <span class="pill pill-ok">${activeForCap.status === 'accepted' ? 'توجه للراكب' : 'الرحلة جارية'}</span></h2>
+          <p style="margin:4px 0;"><strong>الراكب:</strong> ${activeForCap.passengerName} — <strong>الهاتف:</strong> ${activeForCap.passengerPhone}</p>
+          <p style="margin:4px 0;"><strong>من:</strong> ${activeForCap.pickup} ← <strong>إلى:</strong> ${activeForCap.dropoff}</p>
+          <div class="row-actions">
+            <a class="btn btn-primary btn-sm" target="_blank" href="${mapsDirectionsUrl(mapDest)}">${mapLabel}</a>
+            <a class="btn btn-outline btn-sm" href="tel:${activeForCap.passengerPhone}">اتصال بالراكب</a>
+            ${activeForCap.status === 'accepted'
+              ? `<button class="btn btn-warn btn-sm" onclick="startTrip('${activeForCap.id}')">بدء الرحلة الآن</button>`
+              : `<button class="btn btn-wa btn-sm" onclick="completeTrip('${activeForCap.id}')">إنهاء الرحلة وتحصيل الأجرة</button>`}
+          </div>
+          ${renderChatHtml(activeForCap, 'captain')}
+        `;
+      } else {
+        capActive.classList.add('hidden');
+      }
+
+      const pendingTrips = state.trips.filter(t => t.status === 'pending');
+      document.getElementById('cap-requests-list').innerHTML = pendingTrips.length
+        ? pendingTrips.map(t => `
+          <div class="item-row">
+            <strong>#${t.id} — ${t.passengerName}</strong> (${t.fare.toFixed(2)} د.أ • ${t.payment === 'cash' ? 'كاش' : 'محفظة'})<br/>
+            <span class="muted">من: ${t.pickup} ← إلى: ${t.dropoff}</span>
+            <div class="row-actions">
+              <a class="btn btn-outline btn-sm" target="_blank" href="${mapsDirectionsUrl(t.pickup)}">موقع الراكب</a>
+              <button class="btn btn-primary btn-sm" onclick="acceptTrip('${t.id}')">قبول الطلب</button>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="muted">لا توجد طلبات واردة حالياً.</p>';
+
+      // Admin view
+      document.getElementById('adm-captains-count').textContent = state.captains.length;
+      document.getElementById('adm-pending-topups').textContent = state.topups.filter(x => x.status === 'pending').length;
+      document.getElementById('adm-support-count').textContent = state.supports.length;
+
+      document.getElementById('adm-topups-list').innerHTML = state.topups.length
+        ? state.topups.map(r => `
+          <div class="item-row">
+            <strong>${r.captainName}</strong> (${r.captainPhone}) — ${r.method} (مرجع: ${r.ref})
+            <span class="pill ${r.status === 'approved' ? 'pill-ok' : 'pill-warn'}">${r.status === 'approved' ? 'معتمد' : 'معلق'}</span>
+            ${r.status === 'pending'
+              ? `<div class="row-actions" style="align-items:center;">
+                   <input id="edit-topup-${r.id}" type="number" step="0.5" value="${r.amount}" style="max-width:110px;" />
+                   <button class="btn btn-primary btn-sm" onclick="approveTopup('${r.id}')">اعتماد وشحن الرصيد</button>
+                 </div>`
+              : `<div class="muted" style="margin-top:4px;">المبلغ المشحون: ${r.amount.toFixed(2)} د.أ</div>`}
+          </div>
+        `).join('')
+        : '<p class="muted">لا توجد طلبات شحن بعد.</p>';
+
+      document.getElementById('adm-captains-table').innerHTML = state.captains.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${c.phone}</td>
+          <td>${c.car} (${c.plate})</td>
+          <td>${c.balance.toFixed(2)} د.أ</td>
+          <td><span class="pill ${c.status === 'active' ? 'pill-ok' : 'pill-warn'}">${c.status === 'active' ? 'نشط' : 'بانتظار الاعتماد'}</span></td>
+          <td><button class="btn btn-outline btn-sm" onclick="toggleCaptainStatus('${c.id}')">${c.status === 'active' ? 'إيقاف' : 'تفعيل'}</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adm-support-list').innerHTML = state.supports.length
+        ? state.supports.map(s => `<div class="item-row"><strong>${s.type}</strong> (${s.tripId})<p class="muted" style="margin:4px 0 0;">${s.msg}</p></div>`).join('')
+        : '<p class="muted">لا توجد بلاغات دعم.</p>';
+    }
+
+    renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
